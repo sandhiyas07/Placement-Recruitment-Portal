@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block title %}Applications | CareerConnect{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Candidate Applications</h1>
+
+<div class="table-wrapper">
+<table>
+    <tr>
+        <th>Student</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Job</th>
+        <th>CGPA</th>
+        <th>Resume</th>
+        <th>Status</th>
+        <th>Update</th>
+    </tr>
+
+    {% for item in records %}
+    <tr>
+        <td>{{ item.student_name }}</td>
+        <td>{{ item.email }}</td>
+        <td>{{ item.department }}</td>
+        <td>{{ item.title }}</td>
+        <td>{{ item.cgpa }}</td>
+        <td>
+            <a href="{{ item.resume_link }}" target="_blank"
+               rel="noopener noreferrer">View Resume</a>
+        </td>
+        <td>{{ item.status }}</td>
+        <td>
+            <form method="POST"
+                  action="{{ url_for('update_status', application_id=item.id) }}">
+                <select name="status">
+                    {% for status in ['Applied', 'Shortlisted', 'Interview', 'Selected', 'Rejected'] %}
+                    <option value="{{ status }}"
+                        {% if item.status == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button class="small-btn">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="8">No applications available.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% endblock %}

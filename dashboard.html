@@ -1,0 +1,112 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CareerConnect{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+    <div>
+        <h1>Welcome to Dashboard</h1>
+        <p>Manage your placement activities here.</p>
+    </div>
+    <span class="role-tag">{{ role|capitalize }}</span>
+</section>
+
+{% if role == 'student' %}
+
+<div class="profile-card">
+    <h2>{{ user.name }}</h2>
+    <p>{{ user.email }}</p>
+    <p>Department: {{ user.department or 'Not added' }}</p>
+    <p>Skills: {{ user.skills or 'Not added' }}</p>
+    <p>CGPA: {{ user.cgpa }}</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total }}</h3>
+        <p>Total Applications</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ selected }}</h3>
+        <p>Selected Applications</p>
+    </div>
+</div>
+
+<a href="{{ url_for('jobs') }}" class="primary-btn">Explore Jobs</a>
+
+<h2 class="section-title">My Applications</h2>
+
+<div class="table-wrapper">
+<table>
+    <tr>
+        <th>Job</th>
+        <th>Company</th>
+        <th>Status</th>
+        <th>Date</th>
+    </tr>
+
+    {% for item in applications %}
+    <tr>
+        <td>{{ item.title }}</td>
+        <td>{{ item.company_name }}</td>
+        <td><span class="status">{{ item.status }}</span></td>
+        <td>{{ item.created_at }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="4">No applications yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% elif role == 'company' %}
+
+<h2>{{ session.name }}</h2>
+<p>Company Recruitment Dashboard</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_jobs }}</h3>
+        <p>Jobs Posted</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ applicants }}</h3>
+        <p>Total Applicants</p>
+    </div>
+</div>
+
+<div class="action-links">
+    <a href="{{ url_for('post_job') }}" class="primary-btn">Post New Job</a>
+    <a href="{{ url_for('applications') }}" class="secondary-btn">View Applicants</a>
+</div>
+
+{% else %}
+
+<h2>Administrator Dashboard</h2>
+<p>Overall placement portal statistics.</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ students }}</h3>
+        <p>Registered Students</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ companies }}</h3>
+        <p>Registered Companies</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_jobs }}</h3>
+        <p>Total Jobs</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ total_applications }}</h3>
+        <p>Total Applications</p>
+    </div>
+</div>
+
+<a href="{{ url_for('applications') }}" class="primary-btn">View All Applications</a>
+
+{% endif %}
+{% endblock %}

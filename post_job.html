@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}Post Job | CareerConnect{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Post a New Job</h1>
+    <p>Share your job opportunity with students.</p>
+
+    <form method="POST">
+        <label>Job Title</label>
+        <input type="text" name="title" required>
+
+        <label>Job Description</label>
+        <textarea name="description" rows="5" required></textarea>
+
+        <label>Required Skills</label>
+        <input type="text" name="skills" placeholder="Python, Java, SQL" required>
+
+        <label>Location</label>
+        <input type="text" name="location" required>
+
+        <label>Job Type</label>
+        <select name="job_type" required>
+            <option value="Full-time">Full-time</option>
+            <option value="Internship">Internship</option>
+            <option value="Part-time">Part-time</option>
+        </select>
+
+        <label>Minimum CGPA</label>
+        <input type="number" name="min_cgpa" min="0" max="10"
+               step="0.01" value="0" required>
+
+        <label>Application Deadline</label>
+        <input type="date" name="deadline" id="deadline" required>
+
+        <button type="submit" class="primary-btn">Publish Job</button>
+    </form>
+</div>
+{% endblock %}

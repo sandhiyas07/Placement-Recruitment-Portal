@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Jobs | CareerConnect{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <h1>Find Your Dream Career</h1>
+    <p>Discover opportunities and start your professional journey.</p>
+
+    <form action="{{ url_for('jobs') }}" method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Job title, skills or company">
+        <input type="text" name="location" placeholder="Location">
+        <button class="primary-btn">Search Jobs</button>
+    </form>
+</section>
+
+<h2 class="section-title">Available Opportunities</h2>
+
+<div class="job-grid">
+    {% for job in jobs %}
+    <div class="job-card">
+        <span class="job-type">{{ job.job_type }}</span>
+        <h2>{{ job.title }}</h2>
+        <h4>{{ job.company_name }}</h4>
+
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Skills:</strong> {{ job.skills }}</p>
+        <p><strong>Minimum CGPA:</strong> {{ job.min_cgpa }}</p>
+        <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+        <p>{{ job.description }}</p>
+
+        {% if session.get('role') == 'student' %}
+        <form action="{{ url_for('apply', job_id=job.id) }}" method="POST">
+            <label>Resume URL</label>
+            <input type="url" name="resume_link"
+                   placeholder="https://example.com/resume.pdf" required>
+
+            <label>Cover Note</label>
+            <textarea name="cover_note" placeholder="Tell us about yourself"></textarea>
+
+            <button type="submit" class="primary-btn">Apply Now</button>
+        </form>
+        {% elif not session.get('user_id') %}
+            <a href="{{ url_for('login') }}" class="primary-btn">Login to Apply</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No job vacancies found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
