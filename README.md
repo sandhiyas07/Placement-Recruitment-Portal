@@ -63,6 +63,9 @@ Placement-Recruitment-Portal/
     └── script.js
 ```
 
+<img width="1920" height="1080" alt="Screenshot (31)" src="https://github.com/user-attachments/assets/74833fa5-1b27-4d97-969a-43ee4d30ac0d" />
+
+
 ## ⚙️ Installation and Setup
 
 ### Step 1: Clone the Repository
